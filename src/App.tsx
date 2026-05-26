@@ -4,7 +4,7 @@ export default function InputParameterJsonForm() {
   const [tanggalAwal, setTanggalAwal] = useState('2019-01-15');
   const [tanggalAkhir, setTanggalAkhir] = useState('2019-01-21');
 
-  const handleTanggalAwalChange = (value) => {
+  const handleTanggalAwalChange = (value: string) => {
     setTanggalAwal(value);
 
     if (value) {
@@ -32,17 +32,17 @@ export default function InputParameterJsonForm() {
     return `${year}-${month}-${day}`;
   };
 
-  const formatDisplayDate = (value) => {
+  const formatDisplayDate = (value: string) => {
     if (!value) return '';
 
     const [year, month, day] = value.split('-');
     return `${day}/${month}/${year}`;
   };
   const handleReset = () => {
-    const tanggalAwal = document.getElementById('tanggalAwal');
-    const tanggalAkhir = document.getElementById('tanggalAkhir');
-    const noWorkOrder = document.getElementById('noWorkOrder');
-    const noHandphone = document.getElementById('noHandphone');
+    const tanggalAwal = document.getElementById('tanggalAwal') as HTMLInputElement
+    const tanggalAkhir = document.getElementById('tanggalAkhir') as HTMLInputElement
+    const noWorkOrder = document.getElementById('noWorkOrder') as HTMLInputElement
+    const noHandphone = document.getElementById('noHandphone') as HTMLInputElement
 
     if (tanggalAwal) {
       tanggalAwal.value = '';
@@ -162,7 +162,8 @@ export default function InputParameterJsonForm() {
               defaultValue="08123456789"
               placeholder="Input No. Handphone"
               onInput={(e) => {
-                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                const target = e.target as HTMLInputElement
+                target.value = target.value.replace(/[^0-9]/g, '')
               }}
               className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 cursor-pointer"
             />
